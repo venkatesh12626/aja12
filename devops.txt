@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pam>
+    <realm>
+        <name>PAMRealm</name>
+        <className>org.apache.catalina.realm.PAMRealm</className>
+        <service>login</service>
+    </realm>
+
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Protected Area</web-resource-name>
+            <url-pattern>/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>user</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <login-config>
+        <auth-method>BASIC</auth-method>
+        <realm-name>PAM Realm</realm-name>
+    </login-config>
+
+    <security-role>
+        <role-name>user</role-name>
+    </security-role>
+</pam>
